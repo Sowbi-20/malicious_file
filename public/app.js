@@ -1,4 +1,4 @@
-const socket = new WebSocket("ws://localhost:3000");
+const socket = new WebSocket("ws://localhost:4000");
 const tbody = document.getElementById("scan-results");
 
 socket.onmessage = (event) => {
@@ -15,7 +15,7 @@ socket.onmessage = (event) => {
 document.getElementById("uploadForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
-    const res = await fetch("/upload", {
+const res = await fetch("http://localhost:4000/upload", {
         method: "POST",
         body: formData
     });

@@ -46,13 +46,11 @@ function broadcast(data) {
     });
 }
 
-// Watch the uploads folder for new files
 chokidar.watch(UPLOAD_DIR, { ignoreInitial: true }).on('add', path => {
     const result = analyzeFile(path);
     broadcast(result);
 });
 
-// Handle file uploads
 app.post('/upload', upload.single('file'), (req, res) => {
     if (!req.file) return res.status(400).send("No file uploaded.");
     res.send("✅ File uploaded and under analysis.");
@@ -62,6 +60,6 @@ wss.on('connection', ws => console.log('🟢 WebSocket client connected'));
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-server.listen(3000, () => {
-    console.log("🚀 HexGuardian running at http://localhost:3000");
+server.listen(4000, () => {
+    console.log("🚀 HexGuardian running at http://localhost:4000");
 });
